@@ -322,6 +322,12 @@ footer{background:var(--red);border-top:10px solid var(--navy)}
 #age .btn:hover{background:#fff;color:var(--red)}
 #age a{color:#fff;margin:.75rem 0 0;padding:.6rem;border:2px solid rgba(255,255,255,.4);border-radius:4px;text-decoration:none}
 #age small{display:block;margin-top:1.25rem;border-top:4px dashed var(--red);padding-top:.75rem}
+/* banner focus: top / center / bottom, or a percent such as 25% */
+.ghead{aspect-ratio:16/9;width:100%;background-position:center top}
+/* gallery: 2 across on phones, 4 x 2 on desktop */
+.gallery{grid-template-columns:repeat(2,1fr)}
+.gallery button:not(:has(img[src])){display:none}
+@media(min-width:821px){.gallery{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -390,6 +396,8 @@ footer{background:var(--red);border-top:10px solid var(--navy)}
     <button type="button"><img data-photo-spot="Gallery 4" src="https://raw.githubusercontent.com/toughleadmarketing/Double-J-Sports-Bar/main/images/double-j-sunday-funday.jpeg" alt="Sunday Funday at Double J Sports Bar in Joliet" loading="lazy" referrerpolicy="no-referrer"></button>
     <button type="button"><img data-photo-spot="Gallery 5" src="https://raw.githubusercontent.com/toughleadmarketing/Double-J-Sports-Bar/main/images/double-j-thursday.jpeg" alt="Thursday night at Double J Sports Bar in Joliet" loading="lazy" referrerpolicy="no-referrer"></button>
     <button type="button"><img data-photo-spot="Gallery 6" src="https://raw.githubusercontent.com/toughleadmarketing/Double-J-Sports-Bar/main/images/double-j-vodka-golf.jpeg" alt="Vodka golf at Double J Sports Bar in Joliet" loading="lazy" referrerpolicy="no-referrer"></button>
+    <button type="button"><img data-photo-spot="Gallery 7" alt="Inside Double J Sports Bar in Joliet" loading="lazy" referrerpolicy="no-referrer"></button>
+    <button type="button"><img data-photo-spot="Gallery 8" alt="Inside Double J Sports Bar in Joliet" loading="lazy" referrerpolicy="no-referrer"></button>
   </div>
 </div></section>
 
