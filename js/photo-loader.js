@@ -51,8 +51,12 @@
         const url = photoMap[el.dataset.photoSpot.toLowerCase()];
         if (!url) return;
         if (el.tagName === "IMG") {
-          const backup = el.src;
-          el.onerror = () => { el.onerror = null; el.src = backup; };
+          const backup = el.getAttribute("src");
+          el.onerror = () => {
+            el.onerror = null;
+            if (backup) el.src = backup;
+            else el.removeAttribute("src"); // hides the empty tile
+          };
           el.src = url;
         } else {
           // CSS keeps the dark overlay on top of the photo
