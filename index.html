@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://i.imgur.com/Gk6PvB3.jpeg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -267,8 +267,6 @@ dialog::backdrop{background:rgba(15,28,63,.9)}
 iframe{width:100%;aspect-ratio:16/9;border:0}
 details{border-bottom:1px solid #dde2ec;padding:.8rem 0}
 summary{font-weight:600;cursor:pointer}
-footer{background:var(--navy);color:#fff;border-top:4px solid var(--red);text-align:center;padding:2.5rem 1.25rem}
-footer a{color:#fff;margin:0 .5rem}
 #age{position:fixed;inset:0;z-index:100;background:rgba(15,28,63,.97);display:none;place-items:center;padding:1rem}
 #age.show{display:grid}
 #age div{background:#fff;padding:2rem;border-top:6px solid var(--red);text-align:center;max-width:380px}
@@ -311,7 +309,6 @@ header{position:relative;background:none;border:0}
 .gbody{background:var(--navy);color:#fff}
 .stats{background:#fff;color:var(--navy);border-bottom:6px solid var(--red)}
 .tags span{background:var(--red)}
-footer{background:var(--red);border-top:10px solid var(--navy)}
 /* age gate */
 #age{overflow:auto;background:linear-gradient(rgba(15,28,63,.8),rgba(15,28,63,.95)),var(--photo,url(images/header.jpg)) center/cover var(--navy)}
 #age .card{position:relative;width:100%;max-width:440px;margin-top:55px;padding:4.5rem 1.75rem 1.5rem;color:#fff;background:var(--navy);border:3px solid #fff;border-radius:18px;box-shadow:0 0 0 8px var(--red),0 24px 60px rgba(0,0,0,.5)}
@@ -328,12 +325,32 @@ footer{background:var(--red);border-top:10px solid var(--navy)}
 .gallery{grid-template-columns:repeat(2,1fr)}
 .gallery button:not(:has(img[src])){display:none}
 @media(min-width:821px){.gallery{grid-template-columns:repeat(4,1fr)}}
+/* original footer, navy */
+footer{background:var(--navy);border-top:1px solid rgba(192,39,45,.3)}
+.footer-inner{max-width:1280px;margin:0 auto;padding:3rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem}
+.footer-brand{display:flex;align-items:center;gap:.85rem}
+.footer-logo-wrap{width:60px;height:60px;border-radius:50%;overflow:hidden;border:2px solid #c0272d;flex-shrink:0;background:#162550}
+.footer-logo-img{width:160%;height:160%;max-width:none;object-fit:cover;margin:-30% 0 0 -30%}
+.footer-logo-name{font:1.4rem/1 'Bebas Neue',sans-serif;letter-spacing:.1em;color:#eef2fa}
+.footer-logo-tag{font:.65rem 'Barlow Condensed',sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#7a8aaa;margin-top:.2rem}
+.footer-phone{font:700 1.1rem 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#eef2fa;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.footer-phone:hover{color:#c0272d}
+.footer-social{display:flex;gap:.75rem}
+.social-icon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.12);color:#7a8aaa}
+.social-icon:hover{background:#1877f2;color:#eef2fa;border-color:#1877f2}
+.social-icon.instagram:hover{background:radial-gradient(circle at 30% 107%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);border-color:transparent}
+.social-icon.tiktok:hover{background:#010101;border-color:#69c9d0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding:1.25rem 2rem;max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.footer-disclaimer,.footer-copy{font:.75rem 'Barlow Condensed',sans-serif;letter-spacing:.1em}
+.footer-disclaimer{text-transform:uppercase;color:#c0272d}
+.footer-copy{color:#7a8aaa}
+@media(max-width:680px){.footer-inner,.footer-bottom,.footer-brand{flex-direction:column;align-items:center;text-align:center}}
 </style>
 </head>
 <body>
 <div id="age" data-photo-spot="header photo" role="dialog" aria-modal="true" aria-labelledby="age-title">
   <div class="card">
-    <img class="coaster" src="https://raw.githubusercontent.com/toughleadmarketing/Double-J-Sports-Bar/main/images/double-j-logo.PNG" alt='Double "J" Sports Bar logo'>
+    <img data-photo-spot="Logo" referrerpolicy="no-referrer" class="coaster" src="https://raw.githubusercontent.com/toughleadmarketing/Double-J-Sports-Bar/main/images/double-j-logo.PNG" alt='Double "J" Sports Bar logo'>
     <p class="welcome">Welcome to Double "J"</p>
     <h2 id="age-title">Are you 21 or older?</h2>
     <p>Joliet's home for the game. Let's check before you come in.</p>
@@ -346,7 +363,7 @@ footer{background:var(--red);border-top:10px solid var(--navy)}
 <div class="top" data-photo-spot="header photo">
 <header>
   <div class="bar">
-    <a class="logo" href="/"><img src="https://raw.githubusercontent.com/toughleadmarketing/Double-J-Sports-Bar/main/images/double-j-logo.PNG" alt='Double "J" Sports Bar logo' width="52" height="52">Double "J"</a>
+    <a class="logo" href="/"><img data-photo-spot="Logo" referrerpolicy="no-referrer" src="https://raw.githubusercontent.com/toughleadmarketing/Double-J-Sports-Bar/main/images/double-j-logo.PNG" alt='Double "J" Sports Bar logo' width="52" height="52">Double "J"</a>
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
       <a href="/" aria-current="page">Home</a><a href="drink-menu">Drink Menu</a><a href="weekly-events">Weekly Events</a><a href="connect">Connect</a><a href="community-activism">Community Activism</a><a href="apply-now">Apply Now</a>
@@ -367,7 +384,7 @@ footer{background:var(--red);border-top:10px solid var(--navy)}
 <main>
 
 <section class="red"><div class="wrap">
-  <h2>Today's local games</h2>
+  <h2>Local scoreboard</h2>
   <div id="games" class="games" aria-live="polite">Loading…</div>
 </div></section>
 
@@ -446,9 +463,27 @@ footer{background:var(--red);border-top:10px solid var(--navy)}
 </main>
 
 <footer>
-  <p><strong>Double "J" Sports Bar</strong><br>1001 Essington Rd, Joliet, IL 60435<br><a href="tel:+18157308488">(815) 730-8488</a></p>
-  <p><a href="https://www.facebook.com/doublejsportsbar">Facebook</a><a href="https://www.instagram.com/doublejsportsbar">Instagram</a><a href="https://www.tiktok.com/@doublejsportsbarjoliet">TikTok</a></p>
-  <p><small>Please drink responsibly. Must be 21+ to consume alcohol.<br>&copy; <span id="year"></span> Double "J" Sports Bar</small></p>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap"><img data-photo-spot="Logo" referrerpolicy="no-referrer" src="https://raw.githubusercontent.com/toughleadmarketing/Double-J-Sports-Bar/main/images/double-j-logo.PNG" alt='Double "J" Sports Bar' class="footer-logo-img"></div>
+      <div>
+        <div class="footer-logo-name">Double "J"</div>
+        <div class="footer-logo-tag">Sports Bar</div>
+        <div class="footer-logo-tag">1001 Essington Rd</div>
+        <div class="footer-logo-tag">Joliet, IL 60435</div>
+      </div>
+    </div>
+    <a href="tel:+18157308488" class="footer-phone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg> (815) 730-8488</a>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/doublejsportsbar" target="_blank" rel="noopener" aria-label="Facebook" class="social-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></a>
+      <a href="https://www.instagram.com/doublejsportsbar" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+      <a href="https://www.tiktok.com/@doublejsportsbarjoliet" target="_blank" rel="noopener" aria-label="TikTok" class="social-icon tiktok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-disclaimer">Please drink responsibly. Must be 21+ to consume alcohol.</p>
+    <p class="footer-copy">&copy; <span id="year"></span> Double "J" Sports Bar. All rights reserved.</p>
+  </div>
 </footer>
 
 <dialog id="zoom"><form method="dialog"><button class="btn">Close</button></form><img alt=""></dialog>
@@ -493,39 +528,67 @@ const FEEDS = [
 ];
 const zone = { timeZone: 'America/Chicago' };
 
+// Looks back and ahead so the board isn't empty on off days
+const ymd = offset => new Date(Date.now() + offset * 864e5)
+  .toLocaleDateString('en-CA', zone).replaceAll('-', '');
+
 async function getGames([path, label, extra = '', college]) {
-  const date = new Date().toLocaleDateString('en-CA', zone).replaceAll('-', '');
-  const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard?dates=${date}&limit=500${extra}`);
-  if (!res.ok) throw new Error(res.status);
-  const data = await res.json();
-  return (data.events || [])
-    .filter(e => e.competitions[0].competitors.some(c =>
-      college ? COLLEGE.includes(c.team.location) : PRO.includes(c.team.displayName)))
-    .map(e => ({ e, label }));
+  // College basketball has many games, so ask for a few days at a time
+  const windows = path.includes('college-basketball')
+    ? [[-10,-7],[-6,-3],[-2,1],[2,5],[6,9]] : [[-14,14]];
+  const pages = await Promise.all(windows.map(async ([from, to]) => {
+    const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard?dates=${ymd(from)}-${ymd(to)}&limit=1000${extra}`);
+    if (!res.ok) throw new Error(res.status);
+    return (await res.json()).events || [];
+  }));
+  return pages.flat().flatMap(e => e.competitions[0].competitors
+    .filter(c => college ? COLLEGE.includes(c.team.location) : PRO.includes(c.team.displayName))
+    .map(c => ({ e, label, team: c.team.displayName })));
 }
 
-function card({ e, label }) {
+function line(tag, e) {
   const comp = e.competitions[0];
   const [away, home] = ['away','home'].map(s => comp.competitors.find(c => c.homeAway === s));
   const t = e.status.type;
   const name = c => c.team.shortDisplayName + (t.state === 'pre' ? '' : ` ${c.score}`);
-  const time = t.name !== 'STATUS_SCHEDULED' ? t.shortDetail
-    : comp.timeValid === false ? 'Time TBD'
-    : new Date(e.date).toLocaleTimeString('en-US', { ...zone, hour: 'numeric', minute: '2-digit' });
+  const day = new Date(e.date).toLocaleDateString('en-US', { ...zone, weekday:'short', month:'short', day:'numeric' });
+  const time = comp.timeValid === false ? 'Time TBD'
+    : new Date(e.date).toLocaleTimeString('en-US', { ...zone, hour:'numeric', minute:'2-digit' });
+  const when = t.state === 'pre' && t.name === 'STATUS_SCHEDULED' ? `${day}, ${time}`
+    : tag === 'Today' ? t.shortDetail : `${day}, ${t.shortDetail}`;
+  return `${tag}: ${name(away)} at ${name(home)} (${when})`;
+}
+
+function card({ team, label, today, last, next }) {
   const el = document.createElement('div');
   el.className = 'game';
-  [['small', label], ['strong', `${name(away)} at ${name(home)}`], ['small', time]]
+  const lines = today ? [line('Today', today)]
+    : [last && line('Last', last), next && line('Next', next)].filter(Boolean);
+  [['small', label], ['strong', team], ...lines.map(text => ['p', text])]
     .forEach(([tag, text]) => el.appendChild(document.createElement(tag)).textContent = text);
   return el;
 }
 
 async function loadGames() {
   const results = await Promise.allSettled(FEEDS.map(getGames));
-  const games = results.flatMap(r => r.value || []).sort((a, b) => new Date(a.e.date) - new Date(b.e.date));
-  if (games.length) $('games').replaceChildren(...games.map(card));
+  const teams = new Map();
+  results.flatMap(r => r.value || [])
+    .sort((a, b) => new Date(a.e.date) - new Date(b.e.date))
+    .forEach(({ e, label, team }) => {
+      const key = `${label}|${team}`;
+      const item = teams.get(key) || { team, label };
+      const t = e.status.type;
+      if (new Date(e.date).toLocaleDateString('en-CA', zone).replaceAll('-', '') === ymd(0)) item.today = e;
+      else if (t.completed) item.last = e;               // latest finished game wins
+      else if (t.state === 'pre' && new Date(e.date) > new Date()) item.next ||= e; // soonest
+      teams.set(key, item);
+    });
+  const list = [...teams.values()].filter(i => i.today || i.last || i.next)
+    .sort((a, b) => !!b.today - !!a.today);
+  if (list.length) $('games').replaceChildren(...list.map(card));
   else $('games').textContent = results.some(r => r.status === 'rejected')
-    ? "Couldn't load today's games. Call us at (815) 730-8488."
-    : 'No local games today.';
+    ? "Couldn't load scores. Call us at (815) 730-8488."
+    : 'No recent or upcoming local games.';
 }
 loadGames();
 setInterval(loadGames, 5 * 60 * 1000);
